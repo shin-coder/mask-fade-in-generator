@@ -1,0 +1,24 @@
+@import 'tailwindcss';
+
+/* mask: マスクイメージのフェードイン（lil-gui の動的 style と連携） */
+:root {
+  --mask-gradient-dir: to top;
+  --mask-stop-1: 30%;
+  --mask-stop-2: 70%;
+  --mask-position: center top;
+  --mask-size: 100% 200%;
+}
+
+img[data-fade='mask'] {
+  mask-image: linear-gradient(
+    var(--mask-gradient-dir),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) var(--mask-stop-1),
+    rgba(0, 0, 0, 0) var(--mask-stop-2),
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-position: var(--mask-position);
+  mask-repeat: no-repeat;
+  mask-size: var(--mask-size);
+  opacity: 0;
+}

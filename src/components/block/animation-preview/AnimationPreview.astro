@@ -1,0 +1,26 @@
+---
+import LilGui from '@/components/ui/LilGui.astro';
+import { Image } from 'astro:assets';
+---
+
+<h1 class="text-3xl leading-[1.2] font-bold">Mask Fade in Generator</h1>
+<small class="mt-3 block text-sm">※PC画面推奨</small>
+<div class="mt-10 flex flex-row gap-x-10">
+  <div class="grid place-items-start">
+    <div class="w-full max-w-175">
+      <Image
+        data-fade="mask"
+        src="/images/image-1.jpg"
+        alt=""
+        class="size-full object-cover"
+        width={1440}
+        height={1024}
+      />
+    </div>
+  </div>
+  <LilGui />
+</div>
+<script>
+  import { preview } from './preview-animation';
+  preview();
+</script>

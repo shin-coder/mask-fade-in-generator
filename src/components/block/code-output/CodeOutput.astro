@@ -1,0 +1,41 @@
+---
+import CodeBox from './CodeBox.astro';
+
+const SNIPPET = [
+  {
+    label: 'html',
+    code: `<img data-fade="mask" src="path/to/image.jpg" alt="" />`,
+  },
+  {
+    label: 'css',
+    code: '',
+  },
+  {
+    label: 'js',
+    code: `const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('on');
+        observer.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.3 },
+);
+
+document.querySelectorAll('[data-fade]').forEach((el) => {
+  observer.observe(el);
+});`,
+  },
+] as const;
+---
+
+<section class="mt-10 flex flex-col gap-6">
+  {SNIPPET.map(({ label, code }) => <CodeBox language={label}>{code}</CodeBox>)}
+</section>
+
+<script>
+  import { output } from './code-output';
+  output();
+</script>

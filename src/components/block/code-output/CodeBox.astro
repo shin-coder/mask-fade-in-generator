@@ -1,0 +1,22 @@
+---
+type Props = {
+  language: 'html' | 'css' | 'js';
+};
+
+const { language } = Astro.props;
+---
+
+<article class="overflow-clip rounded-lg bg-[#1e1e1e]">
+  <header class="flex items-center justify-between bg-[#2a2a2a] px-4 py-2 text-white">
+    <h2 class="text-sm font-semibold uppercase">{language}</h2>
+    <button
+      type="button"
+      data-copy={language}
+      class="cursor-pointer rounded border-none bg-[#444] px-3 py-1 text-xs text-white hover:bg-[#555] data-copied:bg-[#181818]"
+    >
+      コピー
+    </button>
+  </header>
+  <pre
+    class="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-white"><code data-code={language}><slot /></code></pre>
+</article>
